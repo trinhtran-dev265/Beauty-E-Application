@@ -15,26 +15,21 @@ export default function SignInForm() {
   const navigate = useNavigate();
   const handleLogin = async () => {
     console.log("LOGIN CLICKED");
-      try {
-        await loginAdmin(
-          email,
-          password
-        );
+    try {
+      await loginAdmin(email, password);
 
-        navigate("/dashboard");
-
-      } catch (error:unknown) {
-        if(error instanceof Error){
-          alert(error.message);
-        } else {
-          alert("Đã có lỗi xảy ra");
-        }
+      navigate("/dashboard");
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        alert(error.message);
+      } else {
+        alert("Đã có lỗi xảy ra");
       }
-    };
+    }
+  };
   return (
     <div className="flex flex-col flex-1">
-      <div className="w-full max-w-md pt-10 mx-auto">
-      </div>
+      <div className="w-full max-w-md pt-10 mx-auto"></div>
       <div className="flex flex-col justify-center flex-1 w-full max-w-md mx-auto">
         <div>
           <div className="mb-5 sm:mb-8">
@@ -46,10 +41,12 @@ export default function SignInForm() {
             </p>
           </div>
           <div>
-            <form onSubmit={(e) => {
-              e.preventDefault();
-              handleLogin();
-            }}>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleLogin();
+              }}
+            >
               <div className="space-y-6">
                 <div>
                   <Label>
@@ -58,7 +55,7 @@ export default function SignInForm() {
                   <Input
                     placeholder="info@gmail.com"
                     value={email}
-                    onChange={(e)=>setEmail(e.target.value)}
+                    onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
                 <div>
@@ -70,7 +67,7 @@ export default function SignInForm() {
                       type={showPassword ? "text" : "password"}
                       placeholder="Enter your password"
                       value={password}
-                      onChange={(e)=>setPassword(e.target.value)}
+                      onChange={(e) => setPassword(e.target.value)}
                     />
                     <span
                       onClick={() => setShowPassword(!showPassword)}
@@ -99,10 +96,7 @@ export default function SignInForm() {
                   </Link>
                 </div>
                 <div>
-                  <Button
-                    className="w-full"
-                    size="sm"
-                  >
+                  <Button className="w-full" size="sm">
                     Sign in
                   </Button>
                 </div>

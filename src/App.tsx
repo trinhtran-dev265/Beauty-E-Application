@@ -22,52 +22,27 @@ export default function App() {
       <ScrollToTop />
 
       <Routes>
-
         <Route path="/" element={<SignIn />} />
 
         <Route element={<AppLayout />}>
-
-          <Route
-            path="/dashboard"
-            element={<Home />}
-          />
+          <Route path="/dashboard" element={<Home />} />
 
           {/* Products */}
-          <Route
-            path="/products"
-            element={<Products />}
-          />
+          <Route path="/products" element={<Products />} />
 
           {/* Edit Personal Information */}
-          <Route
-            path="/profile"
-            element={<UserProfiles />}
-          />
+          <Route path="/profile" element={<UserProfiles />} />
 
           {/* Tables */}
-          <Route
-            path="/basic-tables"
-            element={<BasicTables />}
-          />
+          <Route path="/basic-tables" element={<BasicTables />} />
 
           {/* Forms */}
-          <Route
-            path="/form-elements"
-            element={<FormElements />}
-          />
-          <Route
-            path="/product/create"
-            element={<ProductForm />}
-          />
+          <Route path="/form-elements" element={<FormElements />} />
+          <Route path="/product/create" element={<ProductForm />} />
 
-          <Route
-            path="/account/create"
-            element={<AccountForm />}
-          />
-
+          <Route path="/account/create" element={<AccountForm />} />
         </Route>
       </Routes>
-
     </Router>
   );
 }
